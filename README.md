@@ -52,9 +52,21 @@ Prices must be timestamped and tied to a league and source. Currency conversion 
 
 ## Development
 
-The first implementation milestone is a validated item/target model and data provenance layer. The next is a small, testable set of real currency transitions. The planner is expanded only as those transitions become verified.
+The leading engine candidate is pinned at `vendor/poe2-htc` as a Git submodule. Clone with:
 
-Planned verification commands will be documented once the build toolchain and tests are committed. Until then, no test suite or live patch compatibility is claimed.
+```bash
+git clone --recurse-submodules https://github.com/wisey01/exile-foundry.git
+cd exile-foundry
+cd vendor/poe2-htc
+npm ci
+npm run dev
+```
+
+This runs the upstream candidate application, not a finished Exile Foundry interface. The upstream solver's shipped dataset is patch `1.0.0`, while the live game and newest published ExileData export currently report `1.0.0.5.3`. Do not use its results as patch-current without a validated data refresh. The upstream UI is a temporary evaluation harness while Exile Foundry's own interface and data integration are built.
+
+A GitHub Actions workflow runs the upstream candidate's type checks, lint, unit tests, build and Chromium E2E tests on pushes and pull requests. The current workflow run is linked from the repository Actions tab; its status must be checked before treating the candidate as verified.
+
+The first implementation milestone is a validated item/target model and data provenance layer. The next is a small, testable set of real currency transitions. The planner is expanded only as those transitions become verified.
 
 ## Licence
 
