@@ -1,0 +1,3 @@
+[submodule "vendor/poe2-htc"]
+	path = vendor/poe2-htc
+	url = https://github.com/Dboire9/POE2_HTC.git
