@@ -1,0 +1,55 @@
+name: Upstream engine verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-upstream:
+    name: Verify pinned POE2_HTC candidate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Exile Foundry and pinned submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: vendor/poe2-htc/package-lock.json
+
+      - name: Install upstream dependencies
+        working-directory: vendor/poe2-htc
+        run: npm ci
+
+      - name: Type-check application and packages
+        working-directory: vendor/poe2-htc
+        run: npm run type-check && npm run type-check:engine && npm run type-check:optimizer
+
+      - name: Lint
+        working-directory: vendor/poe2-htc
+        run: npm run lint
+
+      - name: Unit tests
+        working-directory: vendor/poe2-htc
+        run: npm test -- --run
+
+      - name: Build
+        working-directory: vendor/poe2-htc
+        run: npm run build
+
+      - name: Install Chromium
+        working-directory: vendor/poe2-htc
+        run: npx playwright install chromium --with-deps
+
+      - name: Browser smoke tests
+        working-directory: vendor/poe2-htc
+        run: npm run test:e2e
